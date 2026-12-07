@@ -31,7 +31,7 @@ Starts 21st October             7PM              Live, Expert-Led Music Therapy 
 ## STICKY / OFFER CARD
 
 5-Day Music Therapy Practitioner Challenge
-Live experiential sessions · Zoom · 2 session timings
+Live experiential sessions · Zoom · 7PM
 ₹497
 Reserve My Spot →
 🔒 100% Secure · UPI / Card / NetBanking

@@ -361,7 +361,7 @@ export function Hero() {
                 className="inline-flex items-center rounded-full px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em]"
                 style={{ background: C.goldPale, color: C.goldInk }}
               >
-                LIVE ON ZOOM · 2 SESSION TIMINGS
+                LIVE ON ZOOM · {SESSION_TIMES}
               </span>
 
               <h2
@@ -371,7 +371,7 @@ export function Hero() {
                 {PRODUCT_NAME}
               </h2>
               <p className="mt-2 text-[14px]" style={{ color: C.inkSoft }}>
-                Live experiential sessions · Zoom · 2 session timings
+                Live experiential sessions · Zoom · {SESSION_TIMES}
               </p>
 
               <div
