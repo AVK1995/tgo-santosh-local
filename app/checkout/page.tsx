@@ -52,12 +52,12 @@ import {
   CTA_NOTE,
   PRICE_RUPEES,
   PRODUCT_NAME,
-  SESSION_TIMES,
   START_DATE,
   STRIKE_PRICE,
   STRIKE_PRICE_RUPEES,
 } from '../_landing/offer';
 import { StartCountdown } from '../_landing/countdown';
+import { SessionTimes } from '../_landing/session-times';
 import { asset } from '../_landing/asset-version';
 import PaymentLogos from '@/components/PaymentLogos';
 import SiteFooter from '@/components/SiteFooter';
@@ -370,7 +370,7 @@ export default function CheckoutPage() {
               Add your details to confirm your seat.
             </h1>
             <p className="mt-3 text-[13px] sm:text-[13.5px]" style={{ color: C.inkSoft }}>
-              Starts {START_DATE} · Live on Zoom · {SESSION_TIMES}
+              Starts {START_DATE} · Live on Zoom · <SessionTimes />
             </p>
           </div>
 
@@ -797,7 +797,7 @@ function OrderSummary({ pkg, strikeTotal }: { pkg: Package; strikeTotal: number 
             {lead.title}
           </p>
           <p className="mt-0.5 text-[11px] sm:text-[11.5px]" style={{ color: C.inkSoft }}>
-            {START_DATE} · {SESSION_TIMES}
+            {START_DATE} · <SessionTimes joiner="·" />
           </p>
         </div>
         <div

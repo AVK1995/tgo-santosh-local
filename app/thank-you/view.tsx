@@ -63,11 +63,12 @@ import {
   CALL_BOOKING_URL,
   GUIDE_NAME,
   PRODUCT_NAME,
-  SESSION_TIMES,
+  SAME_TIME_EVERY_DAY,
   START_DATE,
   WHATSAPP_INVITE,
   WHATSAPP_RECORDINGS_INVITE,
 } from '../_landing/offer';
+import { SessionTimes } from '../_landing/session-times';
 import SiteFooter from '@/components/SiteFooter';
 import { C } from '../_landing/shared';
 import { trackPurchase } from '@/lib/track';
@@ -231,9 +232,9 @@ function ThankYou({ addons }: { addons: AddonId[] }) {
             <DetailCard icon={CalendarBlank} label="Challenge starts" value={START_DATE} />
             <DetailCard
               icon={Clock}
-              label="Live session time"
-              value={SESSION_TIMES}
-              footnote="Same time on all 5 days"
+              label={SAME_TIME_EVERY_DAY ? 'Live session time' : 'Live session times'}
+              value={<SessionTimes layout="stack" />}
+              footnote={SAME_TIME_EVERY_DAY ? 'Same time on all 5 days' : undefined}
             />
           </div>
 
@@ -809,7 +810,7 @@ function DetailCard({
 }: {
   icon: typeof Clock;
   label: string;
-  value: string;
+  value: React.ReactNode;
   footnote?: string;
 }) {
   return (

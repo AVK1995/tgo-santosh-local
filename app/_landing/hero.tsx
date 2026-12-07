@@ -38,13 +38,15 @@ import {
   PRICE,
   PRODUCT_NAME,
   RECOGNITION_YEAR,
+  SAME_TIME_EVERY_DAY,
   SESSION_TIMES,
   START_DATE,
-  START_TIME,
+  START_DATE_SHORT,
   STRIKE_PRICE,
   STUDENTS_TRAINED,
   YEARS_IN_FIELD,
 } from './offer';
+import { SessionTimes } from './session-times';
 import { Art, C, MediaPlaceholder } from './shared';
 
 const HERO_CTA_LABEL = `Book My Seat Now - ${DISCOUNT_PCT}% Off Today!`;
@@ -139,10 +141,12 @@ const BANNER: { src: string | null; ratio: string; alt: string } = {
 };
 
 const HERO_FACTS = [
-  { icon: CalendarBlank, text: `Starts ${START_DATE}` },
-  /* One time, the first session's, read from NEXT_PUBLIC_START_AT. */
-  { icon: Clock, text: START_TIME },
-  { icon: VideoCamera, text: 'Live, Expert-Led Music Therapy Sessions' },
+  { key: 'date', icon: CalendarBlank, content: <>Starts {START_DATE}</> },
+  /* The session time(s) from the per-day schedule in offer.ts: one time when
+     every day matches, otherwise one line per run of days ("Day 1 at 11:30 AM"
+     over "Day 2 to Day 5 at 7 PM"), so the cell never wraps mid-phrase on a phone. */
+  { key: 'time', icon: Clock, content: <SessionTimes layout="stack" /> },
+  { key: 'live', icon: VideoCamera, content: 'Live, Expert-Led Music Therapy Sessions' },
 ];
 
 export function Hero() {
@@ -308,9 +312,9 @@ export function Hero() {
                 border: `1px solid ${C.line}`,
               }}
             >
-              {HERO_FACTS.map(({ icon: Icon, text }, idx) => (
+              {HERO_FACTS.map(({ key, icon: Icon, content }, idx) => (
                 <li
-                  key={text}
+                  key={key}
                   data-lego=""
                   className="flex flex-1 items-center justify-center gap-2.5 px-4 py-3.5 text-center text-[13px] font-semibold"
                   style={{
@@ -321,7 +325,7 @@ export function Hero() {
                   }}
                 >
                   <Icon weight="bold" className="h-4 w-4 shrink-0" style={{ color: C.goldInk }} />
-                  {text}
+                  <span>{content}</span>
                 </li>
               ))}
             </ul>
@@ -361,7 +365,13 @@ export function Hero() {
                 className="inline-flex items-center rounded-full px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em]"
                 style={{ background: C.goldPale, color: C.goldInk }}
               >
-                LIVE ON ZOOM · {SESSION_TIMES}
+                {/* A pill is one short line, and on a 360px phone this card
+                    has ~260px for it. When the days run at different times the
+                    full schedule cannot fit, so the pill carries the short
+                    start date and the line under the title carries the times. */}
+                {SAME_TIME_EVERY_DAY
+                  ? `LIVE ON ZOOM · ${SESSION_TIMES}`
+                  : `LIVE ON ZOOM · FROM ${START_DATE_SHORT}`}
               </span>
 
               <h2
@@ -371,7 +381,7 @@ export function Hero() {
                 {PRODUCT_NAME}
               </h2>
               <p className="mt-2 text-[14px]" style={{ color: C.inkSoft }}>
-                Live experiential sessions · Zoom · {SESSION_TIMES}
+                Live experiential sessions · Zoom · <SessionTimes />
               </p>
 
               <div

@@ -5,7 +5,14 @@ import Analytics from '@/components/Analytics';
 import MetaPixel from '@/components/MetaPixel';
 import { asset } from './_landing/asset-version';
 import LegoObserver from './_landing/lego';
-import { BRAND, PRICE, PRODUCT_NAME, SESSION_TIMES, START_DATE } from './_landing/offer';
+import {
+  BRAND,
+  PRICE,
+  PRODUCT_NAME,
+  SAME_TIME_EVERY_DAY,
+  SESSION_TIMES,
+  START_DATE,
+} from './_landing/offer';
 import './globals.css';
 
 /* Both faces are variable-only, so neither takes a `weight` array: next/font
@@ -24,7 +31,7 @@ const manrope = Manrope({
 });
 
 const TITLE = `${PRODUCT_NAME} | ${BRAND}`;
-const DESCRIPTION = `A live, expert-led, 5-day music therapy challenge that combines music-and-brain science, guided therapeutic activities, real-life applications and personalised plan-building. Starts ${START_DATE}, ${SESSION_TIMES}, live on Zoom, for ${PRICE}.`;
+const DESCRIPTION = `A live, expert-led, 5-day music therapy challenge that combines music-and-brain science, guided therapeutic activities, real-life applications and personalised plan-building. Starts ${START_DATE}${SAME_TIME_EVERY_DAY ? `, ${SESSION_TIMES}` : ` (${SESSION_TIMES})`}, live on Zoom, for ${PRICE}.`;
 
 /**
  * The live origin.

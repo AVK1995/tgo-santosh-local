@@ -40,7 +40,16 @@ import { useEffect, useRef, useState } from 'react';
 import Close from './close';
 import { legoBrick, legoDelay } from './lego-style';
 import { domAnimation, LazyMotion } from './motion-lite';
-import { CHECKOUT_HREF, CTA_LABEL, CTA_NOTE, SESSION_TIMES } from './offer';
+import {
+  CHECKOUT_HREF,
+  CTA_LABEL,
+  CTA_NOTE,
+  ONE_SESSION_A_DAY,
+  SAME_TIME_EVERY_DAY,
+  SCHEDULE,
+  SESSION_TIMES,
+  TIME_GROUPS,
+} from './offer';
 import Proof from './proof';
 import { C, SectionHeading } from './shared';
 import Toolkit from './toolkit';
@@ -299,15 +308,37 @@ function Schedule() {
                   background: C.canvas,
                 }}
               >
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] ${
+                {/* The day pill, then that day's own date and time(s) from the
+                    schedule in offer.ts. flex-wrap so on a narrow phone the
+                    date drops under the pill rather than squeezing it; on
+                    desktop the left-column cards reverse so the pill stays on
+                    the edge nearest the rail. */}
+                <div
+                  className={`flex flex-wrap items-center gap-x-2.5 gap-y-1.5 ${
                     left ? 'sm:flex-row-reverse' : ''
                   }`}
-                  style={{ background: C.coralBed, color: C.coralInk }}
                 >
-                  <CalendarBlank weight="bold" className="lego-stud h-3 w-3" />
-                  {d.n}
-                </span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] ${
+                      left ? 'sm:flex-row-reverse' : ''
+                    }`}
+                    style={{ background: C.coralBed, color: C.coralInk }}
+                  >
+                    <CalendarBlank weight="bold" className="lego-stud h-3 w-3" />
+                    {d.n}
+                  </span>
+                  {SCHEDULE[i] && (
+                    <span
+                      className={`flex w-full items-center gap-1.5 whitespace-nowrap text-[12.5px] font-semibold tabular-nums sm:inline-flex sm:w-auto ${
+                        left ? 'sm:flex-row-reverse' : ''
+                      }`}
+                      style={{ color: C.inkSoft }}
+                    >
+                      <Clock weight="bold" className="h-3 w-3 shrink-0" style={{ color: C.goldInk }} />
+                      {SCHEDULE[i].dateShort} · {SCHEDULE[i].timesLabel}
+                    </span>
+                  )}
+                </div>
                 <h3
                   className="mt-3.5 font-display text-[23px] font-semibold leading-snug"
                   style={{ color: C.ink }}
@@ -352,14 +383,72 @@ function SessionsBand() {
           Live Sessions, Every Day
         </span>
 
-        <h2
-          className="mx-auto mt-6 max-w-[620px] font-display text-[clamp(30px,4.4vw,44px)] font-semibold leading-[1.12]"
-          style={{ color: C.onDark }}
+        {SAME_TIME_EVERY_DAY ? (
+          <h2
+            className="mx-auto mt-6 max-w-[620px] font-display text-[clamp(30px,4.4vw,44px)] font-semibold leading-[1.12]"
+            style={{ color: C.onDark }}
+          >
+            Every day at {SESSION_TIMES}, <span style={{ color: C.gold }}>live on Zoom</span>.
+          </h2>
+        ) : (
+          <>
+            {/* The days run at different times, which is too much for one
+                display line on a phone. So the headline stays short and the
+                times sit in a timetable: one row per run of days, the day
+                label and dates on the left, the time on the right. Rows,
+                not tiles, because a row reads the same at 320px as at 920px
+                and the times stay in one scannable column. */}
+            <h2
+              className="mx-auto mt-6 max-w-[620px] font-display text-[clamp(30px,4.4vw,44px)] font-semibold leading-[1.12]"
+              style={{ color: C.onDark }}
+            >
+              5 days, <span style={{ color: C.gold }}>live on Zoom</span>.
+            </h2>
+            <ul
+              className="mx-auto mt-7 max-w-[440px] overflow-hidden rounded-2xl text-left"
+              style={{ border: '1px solid rgba(253,147,9,0.35)' }}
+            >
+              {TIME_GROUPS.map((g, idx) => (
+                <li
+                  key={g.label}
+                  className="flex items-center justify-between gap-4 px-5 py-3.5"
+                  style={{
+                    borderTop: idx ? '1px solid rgba(255,255,255,0.10)' : undefined,
+                    background: 'rgba(255,255,255,0.04)',
+                  }}
+                >
+                  <span className="min-w-0">
+                    <span
+                      className="block text-[15px] font-semibold leading-tight"
+                      style={{ color: C.onDark }}
+                    >
+                      {g.label}
+                    </span>
+                    <span
+                      className="mt-0.5 block text-[12.5px] tabular-nums"
+                      style={{ color: C.onDarkMute }}
+                    >
+                      {g.dates}
+                    </span>
+                  </span>
+                  <span
+                    className="shrink-0 text-right font-display text-[22px] font-semibold leading-none tabular-nums sm:text-[24px]"
+                    style={{ color: C.gold }}
+                  >
+                    {g.times}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p
+          className={`${SAME_TIME_EVERY_DAY ? 'mt-3' : 'mt-4'} text-[15.5px]`}
+          style={{ color: C.onDarkMute }}
         >
-          Every day at {SESSION_TIMES}, <span style={{ color: C.gold }}>live on Zoom</span>.
-        </h2>
-        <p className="mt-3 text-[15.5px]" style={{ color: C.onDarkMute }}>
-          One live session a day, for all 5 days.
+          {ONE_SESSION_A_DAY
+            ? 'One live session a day, for all 5 days.'
+            : 'Pick whichever time fits your day.'}
         </p>
 
         <div className="mx-auto mt-8 flex max-w-[460px] flex-col items-center">

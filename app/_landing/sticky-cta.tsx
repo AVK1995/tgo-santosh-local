@@ -17,10 +17,11 @@ import {
   CHECKOUT_HREF,
   DISCOUNT_PCT,
   PRICE,
-  SESSION_TIMES,
+  SAME_TIME_EVERY_DAY,
   START_DATE,
   STRIKE_PRICE,
 } from './offer';
+import { SessionTimes } from './session-times';
 import { C } from './shared';
 
 export default function StickyCta() {
@@ -109,9 +110,19 @@ export default function StickyCta() {
                 <CalendarBlank weight="bold" className="h-3 w-3" style={{ color: C.goldInk }} />
                 Starts {START_DATE}
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1.5">
+              {/* With different times per day the line runs ~330px, which
+                  would push the button at sm (640px). So the split schedule
+                  only joins the docked bar from md up; a single time shows
+                  from sm as before. Below sm this whole line is hidden. */}
+              <span
+                className={`shrink-0 items-center gap-1.5 ${
+                  SAME_TIME_EVERY_DAY ? 'inline-flex' : 'hidden md:inline-flex'
+                }`}
+              >
                 <Clock weight="bold" className="h-3 w-3" style={{ color: C.coralInk }} />
-                {SESSION_TIMES}
+                <span>
+                  <SessionTimes joiner="·" />
+                </span>
               </span>
             </p>
           </div>

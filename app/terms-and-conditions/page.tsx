@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LegalPageLayout from '@/components/LegalPageLayout';
 
 import { LEGAL, LEGAL_DISCLAIMER, LEGAL_STRUCTURE_KNOWN } from '../_landing/legal';
-import { PRICE, SESSION_TIMES, START_DATE } from '../_landing/offer';
+import { PRICE, SAME_TIME_EVERY_DAY, SESSION_TIMES, START_DATE } from '../_landing/offer';
 
 export const metadata: Metadata = {
   title: `Terms and Conditions | ${LEGAL.brand}`,
@@ -35,8 +35,9 @@ export default function TermsPage() {
       <h2>2. What you are buying</h2>
       <p>
         Access to the {LEGAL.product}: five live expert-led sessions delivered
-        on Zoom, starting {START_DATE}, with one session each day at
-        {SESSION_TIMES}, together with the digital resources listed at
+        on Zoom, starting {START_DATE}, with one session each day{' '}
+        {SAME_TIME_EVERY_DAY ? `at ${SESSION_TIMES}` : `(${SESSION_TIMES}, IST)`}, together
+        with the digital resources listed at
         checkout. The fee is {PRICE}.
       </p>
 

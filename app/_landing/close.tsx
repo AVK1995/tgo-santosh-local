@@ -34,9 +34,9 @@ import {
   CTA_NOTE,
   PRICE,
   PRODUCT_NAME,
-  SESSION_TIMES,
   START_DATE,
 } from './offer';
+import { SessionTimes } from './session-times';
 import { C, CtaNote, MediaPlaceholder, PrimaryCTA, SectionHeading } from './shared';
 
 /* ══ 10 · Meet your guide ══════════════════════════════════════════════════
@@ -616,7 +616,7 @@ function Colophon() {
     <SiteFooter>
       <p className="mx-auto mb-8 max-w-[640px] text-[13px]" style={{ color: C.onDarkMute }}>
         <span className="inline-block">
-          Starts {START_DATE} · {SESSION_TIMES} · Live on Zoom
+          Starts {START_DATE} · <SessionTimes /> · Live on Zoom
         </span>
         <span aria-hidden className="hidden sm:inline">
           {' · '}

@@ -27,6 +27,7 @@
 import type { Package } from '@/app/checkout/addons';
 import {
   CALL_BOOKING_URL,
+  SCHEDULE,
   SESSION_TIMES,
   START_DATE,
   WHATSAPP_INVITE,
@@ -177,7 +178,16 @@ export async function sendPabblyPurchase(
         total_amount: p.amountRupees,
         addon_amount: p.pkg.addonsRupees,
         challenge_date: START_DATE,
+        /* "7 PM" when every day matches, else "Day 1 at 11:30 AM, Day 2 to Day 5
+           at 7 PM". The per-day fields below are additive, for a template
+           that wants to name one day's date or time on its own. */
         challenge_time: SESSION_TIMES,
+        ...Object.fromEntries(
+          SCHEDULE.flatMap((d) => [
+            [`day${d.day}_date`, d.dateLabel],
+            [`day${d.day}_time`, d.timesLabel],
+          ]),
+        ),
         wa_group_base: WHATSAPP_INVITE,
         wa_group_recordings: p.pkg.addonIds.includes('recording') ? WHATSAPP_RECORDINGS_INVITE : '',
         call_booking_url: p.pkg.addonIds.includes('private_call') ? CALL_BOOKING_URL : '',
