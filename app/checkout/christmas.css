@@ -1,0 +1,265 @@
+/* The kit's own two fonts, so the Christmas parts look the same on every funnel.
+   latin-ext carries the rupee sign. */
+@font-face {
+  font-family: 'Xmas Bebas Neue'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('/xmas/bebas-neue-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Xmas Bebas Neue'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('/xmas/bebas-neue-latin-ext.woff2') format('woff2');
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Xmas Manrope'; font-weight: 400 800; font-style: normal; font-display: swap;
+  src: url('/xmas/manrope-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Xmas Manrope'; font-weight: 400 800; font-style: normal; font-display: swap;
+  src: url('/xmas/manrope-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+.sm-pay .xmas-bar {
+  --fh: 'Xmas Bebas Neue', 'Helvetica Neue', sans-serif;
+  --fb: 'Xmas Manrope', 'Helvetica Neue', sans-serif;
+  --fh-weight: 400;
+}
+.sm-pay.sm-xmas .pay-cta,
+.sm-pay.sm-xmas .pay-stuck-go { font-family: 'Xmas Manrope', 'Helvetica Neue', sans-serif; }
+
+/* The approved button's shape and type, for funnels whose own buttons differ. */
+.sm-pay.sm-xmas .pay-cta {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; min-height: 54px; padding: 14px 22px 13px; border-radius: 999px;
+  text-transform: uppercase; font-weight: 800;
+  font-size: 16px; letter-spacing: .04em; line-height: 1.2; text-align: center;
+  cursor: pointer; transition: transform .2s, filter .2s, box-shadow .2s;
+}
+.sm-pay.sm-xmas .pay-cta:hover:not(:disabled) {
+  transform: translateY(-2px); filter: brightness(1.05);
+  background: linear-gradient(180deg, #C9263D 0%, #8E1225 100%);
+}
+.sm-pay.sm-xmas .pay-cta:focus-visible,
+.sm-pay.sm-xmas .pay-stuck-go:focus-visible { outline: 2px solid #8E1225; outline-offset: 3px; }
+.sm-pay.sm-xmas .pay-cta:disabled { opacity: .62; cursor: progress; transform: none; }
+.sm-pay.sm-xmas .pay-stuck-go:disabled { opacity: .62; cursor: default; }
+.sm-pay.sm-xmas .pay-cta .arrow { flex: 0 0 26px; width: 26px; height: 26px; border: 0; }
+.sm-pay.sm-xmas .pay-cta .arrow svg { width: 13px; height: 13px; }
+.sm-pay.sm-xmas .pay-stuck-go {
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; border-radius: 999px; cursor: pointer;
+  text-transform: uppercase; font-weight: 800;
+  font-size: 13px; letter-spacing: .02em; line-height: 1.2; text-align: center;
+}
+@media (max-width: 560px) {
+  .sm-pay.sm-xmas .pay-cta { font-size: 14px; letter-spacing: .03em; padding: 13px 18px 12px; }
+}
+/* This checkout's own gap above the button. */
+.sm-pay.sm-xmas .pay-cta { margin-top: 28px; }
+.sm-pay.sm-xmas .pay-stuck-go { width: 100%; min-height: 50px; font-size: 14px; letter-spacing: .03em; }
+
+/* Temporary Christmas bar (app/checkout/ChristmasBar.tsx), client-supplied palette. */
+.sm-pay .xmas-bar {
+  position: relative; overflow: hidden;
+  padding: 30px 18px 15px;
+  background: linear-gradient(90deg, #8E1225 0%, #C9263D 50%, #8E1225 100%);
+  border-top: 4px solid #194D36;
+  border-bottom: 4px solid #DEBD75;
+  font-family: var(--fb); text-align: center;
+}
+.sm-pay .xmas-bar p { position: relative; margin: 0; }
+.sm-pay .xmas-kicker {
+  font-size: 11.5px; font-weight: 700; line-height: 1.4; letter-spacing: .18em;
+  color: #FFE0A1;
+}
+.sm-pay .xmas-title {
+  font-family: var(--fh); font-weight: var(--fh-weight, 400);
+  font-size: clamp(28px, 4vw, 38px); line-height: 1.1; letter-spacing: .02em;
+  color: #FFF9EE;
+}
+.sm-pay .xmas-bar .xmas-title { margin: 4px 0 3px; }
+.sm-pay .xmas-sub { font-size: 14px; font-weight: 500; line-height: 1.45; color: #FFE9DF; }
+
+/* Bulbs always stay on the wire, unlit. Only the glow (::after) fades in and out:
+   all gold together, then all green together. */
+.sm-pay .xmas-lights,
+.sm-pay .xmas-lights::after {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px;
+  background-repeat: repeat-x; background-position: center top; background-size: 120px 36px;
+}
+.sm-pay .xmas-lights::after {
+  content: "";
+  animation: xmas-twinkle 1.2s ease-in-out infinite alternate;
+}
+.sm-pay .xmas-lights-gold { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cg fill='%23FFE2A0' opacity='.5'%3E%3Ccircle cx='30' cy='13' r='3.2'/%3E%3Ccircle cx='90' cy='13' r='3.2'/%3E%3C/g%3E%3C/svg%3E"); }
+.sm-pay .xmas-lights-gold::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='.3' stop-color='%23FFE2A0' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='13' r='13' fill='url(%23g)'/%3E%3Ccircle cx='30' cy='13' r='3.6' fill='%23FFE2A0'/%3E%3Ccircle cx='90' cy='13' r='13' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='13' r='3.6' fill='%23FFE2A0'/%3E%3C/svg%3E"); }
+.sm-pay .xmas-lights-green { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cg fill='%2372BD84' opacity='.5'%3E%3Ccircle cx='0' cy='7' r='3.2'/%3E%3Ccircle cx='60' cy='15' r='3.2'/%3E%3Ccircle cx='120' cy='7' r='3.2'/%3E%3C/g%3E%3C/svg%3E"); }
+.sm-pay .xmas-lights-green::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%2372BD84' stop-opacity='.6'/%3E%3Cstop offset='.3' stop-color='%2372BD84' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%2372BD84' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='0' cy='7' r='13' fill='url(%23g)'/%3E%3Ccircle cx='0' cy='7' r='3.6' fill='%2372BD84'/%3E%3Ccircle cx='60' cy='15' r='13' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='15' r='3.6' fill='%2372BD84'/%3E%3Ccircle cx='120' cy='7' r='13' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='7' r='3.6' fill='%2372BD84'/%3E%3C/svg%3E");
+  animation-delay: -1.2s;
+}
+@keyframes xmas-twinkle { 0%, 20% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sm-pay .xmas-lights::after { animation: none; } }
+.sm-pay .xmas-bar::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 4Q60 20 120 4' fill='none' stroke='%23194D36' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center top / 120px 24px;
+}
+
+/* Snow: far and near tiles each fall exactly one tile height, so the loop has no seam.
+   The wrapper sways sideways. */
+.sm-pay .xmas-snow {
+  position: absolute; top: 0; bottom: 0; left: -14px; right: -14px;
+  pointer-events: none;
+  animation: xmas-sway 5s ease-in-out infinite alternate;
+}
+.sm-pay .xmas-snow::before,
+.sm-pay .xmas-snow::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  will-change: transform;
+}
+.sm-pay .xmas-snow::before {
+  top: -140px; opacity: .3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23FFF9EE'%3E%3Ccircle cx='14' cy='22' r='1.2'/%3E%3Ccircle cx='52' cy='64' r='1'/%3E%3Ccircle cx='88' cy='16' r='1.4'/%3E%3Ccircle cx='122' cy='48' r='1'/%3E%3Ccircle cx='30' cy='104' r='1.4'/%3E%3Ccircle cx='76' cy='122' r='1.1'/%3E%3Ccircle cx='112' cy='96' r='1.3'/%3E%3C/g%3E%3C/svg%3E") center top / 140px 140px;
+  animation: xmas-fall-far 11s linear infinite;
+}
+.sm-pay .xmas-snow::after {
+  top: -190px; opacity: .45;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='%23FFF9EE'%3E%3Ccircle cx='24' cy='40' r='2.4'/%3E%3Ccircle cx='104' cy='18' r='1.9'/%3E%3Ccircle cx='160' cy='84' r='2.6'/%3E%3Ccircle cx='66' cy='112' r='2'/%3E%3Ccircle cx='128' cy='156' r='2.3'/%3E%3C/g%3E%3C/svg%3E") center top / 190px 190px;
+  animation: xmas-fall-near 8s linear infinite;
+}
+@keyframes xmas-fall-far { to { transform: translate3d(0, 140px, 0); } }
+@keyframes xmas-fall-near { to { transform: translate3d(0, 190px, 0); } }
+@keyframes xmas-sway { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sm-pay .xmas-snow,
+  .sm-pay .xmas-snow::before,
+  .sm-pay .xmas-snow::after { animation: none; }
+}
+
+/* Out of flow, so the snowman never adds height. On phones it scales to fit beside the centred text. */
+.sm-pay .xmas-art {
+  position: absolute; left: max(10px, calc(50% - 320px)); bottom: 12px;
+  display: block; width: auto; height: 100px; max-width: none;
+}
+@media (max-width: 639px) {
+  .sm-pay .xmas-bar { padding-left: 10px; padding-right: 10px; }
+  .sm-pay .xmas-title { font-size: clamp(20px, 6.4vw, 30px); line-height: 1.25; }
+  .sm-pay .xmas-kicker { letter-spacing: .12em; }
+  .sm-pay .xmas-sub { font-size: 12.5px; }
+  .sm-pay .xmas-art { left: 7px; bottom: 17px; height: clamp(44px, 14.5vw, 76px); }
+}
+
+/* Opening: the text keeps its space while hidden, so the bar never changes height. */
+.sm-pay .xmas-kicker,
+.sm-pay .xmas-title,
+.sm-pay .xmas-sub,
+.sm-pay .xmas-art { opacity: 0; }
+/* Once Santa has gone, the heading lights up letter by letter along his path, gold
+   settling to ivory, then one gold shine runs across it. */
+.sm-pay .xmas-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.sm-pay .xmas-offer .xmas-title { opacity: 1; }
+.sm-pay .xmas-letter { opacity: 0; }
+.sm-pay .xmas-offer .xmas-letter {
+  animation:
+    xmas-lit .55s ease-out calc(.25s + var(--i) * .03s) both,
+    xmas-shine .45s ease-in-out calc(1.45s + var(--i) * .018s);
+}
+.sm-pay .xmas-offer .xmas-kicker { animation: xmas-in .5s ease-out 1.05s both; }
+.sm-pay .xmas-offer .xmas-sub { animation: xmas-in .5s ease-out 1.2s both; }
+.sm-pay .xmas-offer .xmas-art { transform-origin: 50% 100%; animation: xmas-pop .5s cubic-bezier(.2, 1.5, .4, 1) 1.4s both; }
+@keyframes xmas-lit {
+  0% { opacity: 0; color: #FFE2A0; text-shadow: 0 0 0 transparent; }
+  35% { opacity: 1; color: #FFE2A0; text-shadow: 0 0 16px #FFE2A0; }
+  100% { opacity: 1; color: #FFF9EE; text-shadow: 0 0 0 transparent; }
+}
+@keyframes xmas-shine { 50% { color: #FFE2A0; text-shadow: 0 0 12px #FFE2A0; } }
+@keyframes xmas-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xmas-pop { from { opacity: 0; transform: translateY(24px) scale(.5); } to { opacity: 1; transform: none; } }
+
+/* The string of lights switches on once Santa has gone. */
+.sm-pay .xmas-bar::before,
+.sm-pay .xmas-lights { opacity: 0; }
+.sm-pay .xmas-offer::before,
+.sm-pay .xmas-offer .xmas-lights { animation: xmas-in .5s ease-out both; }
+
+/* The outer span crosses and tilts; the image inside rises and falls, which makes the arc. */
+.sm-pay .xmas-santa {
+  position: absolute; left: 0; top: 30px;
+  animation: xmas-fly 1.8s linear both;
+}
+.sm-pay .xmas-santa img {
+  display: block; width: auto; height: 58px; max-width: none;
+  animation: xmas-arc .9s ease-out 2 alternate both;
+}
+@media (max-width: 639px) {
+  .sm-pay .xmas-santa { top: 38px; }
+  .sm-pay .xmas-santa img { height: 42px; }
+}
+@keyframes xmas-fly {
+  from { transform: translateX(-92%) rotate(-6deg); }
+  to { transform: translateX(calc(100vw + 5%)) rotate(6deg); }
+}
+@keyframes xmas-arc { from { transform: translateY(14px); } to { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sm-pay .xmas-offer .xmas-kicker,
+  .sm-pay .xmas-offer .xmas-letter,
+  .sm-pay .xmas-offer .xmas-sub,
+  .sm-pay .xmas-offer .xmas-art { animation-duration: .01s; animation-delay: 0s; }
+}
+
+/* Christmas pay buttons (inline and docked), on only while CHRISTMAS_BAR is true.
+   The arrow circle is a gold bauble hung from the top edge; the button clips its thread. */
+.sm-pay.sm-xmas .pay-cta,
+.sm-pay.sm-xmas .pay-stuck-go {
+  overflow: hidden;
+  background: linear-gradient(180deg, #C9263D 0%, #8E1225 100%);
+  color: #FFF9EE;
+  border: 1.5px solid #DEBD75;
+  box-shadow: 0 8px 22px rgba(142, 18, 37, .3);
+}
+.sm-pay.sm-xmas .pay-cta:hover:not(:disabled) { box-shadow: 0 12px 28px rgba(142, 18, 37, .38); }
+.sm-pay.sm-xmas .pay-stuck-go { gap: 7px; padding-left: 12px; padding-right: 12px; }
+.sm-pay.sm-xmas .pay-cta .arrow,
+.sm-pay.sm-xmas .pay-stuck-go .arrow {
+  position: relative; display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFF9EE 0%, #FFE2A0 38%, #DEBD75 100%);
+  color: #8E1225;
+  transform-origin: 50% -14px;
+  animation: xmas-bauble 9.8s ease-in-out infinite;
+}
+.sm-pay.sm-xmas .pay-stuck-go .arrow { flex: 0 0 20px; width: 20px; height: 20px; }
+/* Cap, then thread. */
+.sm-pay.sm-xmas .pay-cta .arrow::before,
+.sm-pay.sm-xmas .pay-stuck-go .arrow::before {
+  content: ""; position: absolute; left: 50%; top: -3px; width: 8px; height: 4px;
+  margin-left: -4px; border-radius: 1.5px 1.5px 0 0; background: #FFE0A1;
+}
+.sm-pay.sm-xmas .pay-cta .arrow::after,
+.sm-pay.sm-xmas .pay-stuck-go .arrow::after {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% + 3px); width: 1px; height: 40px;
+  margin-left: -.5px; background: #FFE0A1;
+}
+/* Every swing takes the same time, as a pendulum does; only how far it goes varies. */
+@keyframes xmas-bauble {
+  0%, 100% { transform: rotate(9deg); }
+  7.14% { transform: rotate(-12deg); }
+  14.29% { transform: rotate(14deg); }
+  21.43% { transform: rotate(-8deg); }
+  28.57% { transform: rotate(5deg); }
+  35.71% { transform: rotate(-6deg); }
+  42.86% { transform: rotate(11deg); }
+  50.00% { transform: rotate(-14deg); }
+  57.14% { transform: rotate(8deg); }
+  64.29% { transform: rotate(-4deg); }
+  71.43% { transform: rotate(6deg); }
+  78.57% { transform: rotate(-10deg); }
+  85.71% { transform: rotate(13deg); }
+  92.86% { transform: rotate(-7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-pay.sm-xmas .pay-cta .arrow,
+  .sm-pay.sm-xmas .pay-stuck-go .arrow { animation: none; }
+}

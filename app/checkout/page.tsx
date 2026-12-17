@@ -80,6 +80,7 @@ import {
   type Package,
 } from './addons';
 import { RECAP, VALUE_TOTAL, inr } from './included';
+import { CHRISTMAS_BAR, ChristmasArrow, ChristmasBar } from './ChristmasBar';
 
 /* Each add-on's tone, from the palette rather than the reference build's
    yellow and green: the recordings take the saffron accent with oxblood ink,
@@ -349,7 +350,8 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="min-h-screen" style={{ background: C.canvasAlt }}>
+    <main className={CHRISTMAS_BAR ? 'sm-pay sm-xmas min-h-screen' : 'min-h-screen'} style={{ background: C.canvasAlt }}>
+      {CHRISTMAS_BAR && <ChristmasBar />}
       <Header />
 
       <section className="py-8 md:py-14">
@@ -570,8 +572,8 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="lego-press cta-shimmer mt-7 inline-flex min-h-[58px] w-full items-center justify-center rounded-2xl px-6 text-[15.5px] font-bold disabled:opacity-60"
-                style={{
+                className={CHRISTMAS_BAR ? 'pay-cta' : 'lego-press cta-shimmer mt-7 inline-flex min-h-[58px] w-full items-center justify-center rounded-2xl px-6 text-[15.5px] font-bold disabled:opacity-60'}
+                style={CHRISTMAS_BAR ? undefined : {
                   background: C.ink,
                   color: C.canvas,
                   ['--shimmer' as string]: 'rgba(255,255,255,0.24)',
@@ -585,6 +587,7 @@ export default function CheckoutPage() {
                 <span>
                   {busy ? 'Taking you to payment…' : <CtaLabel total={pkg.totalRupees} />}
                 </span>
+                {CHRISTMAS_BAR && <ChristmasArrow size={13} />}
               </button>
 
               <p className="mt-3 text-center text-[12.5px] font-semibold leading-snug" style={{ color: C.ink }}>
@@ -702,8 +705,8 @@ export default function CheckoutPage() {
             type="submit"
             form="checkout-form"
             disabled={busy}
-            className="lego-press cta-shimmer cta-breath inline-flex min-h-[54px] w-full items-center justify-center rounded-2xl px-4 text-center text-[15.5px] font-bold leading-tight disabled:opacity-60"
-            style={{
+            className={CHRISTMAS_BAR ? 'pay-stuck-go' : 'lego-press cta-shimmer cta-breath inline-flex min-h-[54px] w-full items-center justify-center rounded-2xl px-4 text-center text-[15.5px] font-bold leading-tight disabled:opacity-60'}
+            style={CHRISTMAS_BAR ? undefined : {
               background: C.ink,
               color: C.canvas,
               ['--shimmer' as string]: 'rgba(255,255,255,0.24)',
@@ -712,6 +715,7 @@ export default function CheckoutPage() {
             <span>
               {busy ? 'Opening…' : <CtaLabel total={pkg.totalRupees} />}
             </span>
+            {CHRISTMAS_BAR && <ChristmasArrow size={12} />}
           </button>
           <p className="mt-1.5 text-center text-[11px] font-semibold" style={{ color: C.goldInk }}>
             <ShieldCheck weight="fill" aria-hidden className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" />
