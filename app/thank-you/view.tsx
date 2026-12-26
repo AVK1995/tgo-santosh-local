@@ -60,7 +60,6 @@ import { LEGAL } from '../_landing/legal';
 import { packageOf, type AddonId } from '../checkout/addons';
 import { inr } from '../checkout/included';
 import {
-  CALL_BOOKING_URL,
   GUIDE_NAME,
   PRODUCT_NAME,
   SAME_TIME_EVERY_DAY,
@@ -137,14 +136,19 @@ const HERO: Record<string, { lead: string; accent: string; body: string }> = {
   base_private_call: {
     lead: `Your Challenge & Private Call with ${GUIDE_NAME.split(' ')[0]} are`,
     accent: 'Confirmed.',
-    body: `Your private 1-on-1 call with ${GUIDE_NAME} is added to your order. Please complete both steps below: join the community, then book your call slot, anytime that suits you.`,
+    body: `Your private 1-on-1 call with ${GUIDE_NAME} is added to your order. Please read this page carefully, your access depends on the next step.`,
   },
   base_recording_private_call: {
     lead: 'Your Complete Challenge Package is',
     accent: 'Confirmed.',
-    body: `Your seat, recordings of all 5 sessions and a private 1-on-1 call with ${GUIDE_NAME} are all on your order. The recordings are shared on Day 5, right after the final live class, and you can book your call anytime. Please complete all three steps below.`,
+    body: `Your seat, recordings of all 5 sessions and a private 1-on-1 call with ${GUIDE_NAME} are all on your order. The recordings are shared on Day 5, right after the final live class. Please complete both steps below.`,
   },
 };
+
+/* What a private-call buyer is told. Slot booking is NOT open at purchase: it
+   opens when the challenge begins, so no booking link is shown on this page. */
+const CALL_STATUS_TEXT =
+  'We have received your payment and details for the private call. Slot booking will be made available when the challenge begins. Your call will take place after the challenge concludes.';
 
 export default function ThankYouView({ addons }: { addons: AddonId[] }) {
   return (
@@ -162,7 +166,9 @@ function ThankYou({ addons }: { addons: AddonId[] }) {
   const pkg = useMemo(() => packageOf(addons), [addons]);
   const hasRecording = pkg.addonIds.includes('recording');
   const hasCall = pkg.addonIds.includes('private_call');
-  const totalSteps = 1 + (hasRecording ? 1 : 0) + (hasCall ? 1 : 0);
+  /* The private call is NOT a step: there is nothing to book yet (slot booking
+     opens when the challenge begins), so only the WhatsApp joins count. */
+  const totalSteps = 1 + (hasRecording ? 1 : 0);
 
   /* The phone's sticky bar: the same steps as the cards, in the same order. */
   const steps: { label: string; href: string; tone: 'whatsapp' | 'call' }[] = [
@@ -170,13 +176,8 @@ function ThankYou({ addons }: { addons: AddonId[] }) {
     ...(hasRecording
       ? [{ label: 'Join Recordings Group', href: WHATSAPP_RECORDINGS_INVITE, tone: 'whatsapp' as const }]
       : []),
-    ...(hasCall ? [{ label: 'Book My Call Slot', href: CALL_BOOKING_URL, tone: 'call' as const }] : []),
   ];
-  const stickyHeading = hasCall
-    ? `Complete ${totalSteps === 2 ? 'both' : `all ${totalSteps}`} steps`
-    : hasRecording
-      ? 'Join both WhatsApp groups'
-      : 'Join the WhatsApp community';
+  const stickyHeading = hasRecording ? 'Join both WhatsApp groups' : 'Join the WhatsApp community';
   const hero = HERO[pkg.code];
 
   /* GA4 purchase only. Meta's Purchase and the server-side GA4 copy both come
@@ -260,7 +261,7 @@ function ThankYou({ addons }: { addons: AddonId[] }) {
                     <span className="mt-0.5 block text-[12.5px] leading-snug" style={{ color: C.inkSoft }}>
                       {a.id === 'recording'
                         ? 'Recordings of all 5 live sessions are shared in your recordings group on Day 5, right after the final live class. Join it below.'
-                        : `Book your call with ${GUIDE_NAME.split(' ')[0]} anytime, at a time that suits you. Your private booking link is below, and in your email and WhatsApp.`}
+                        : CALL_STATUS_TEXT}
                     </span>
                   </span>
                 </li>
@@ -380,31 +381,17 @@ function ThankYou({ addons }: { addons: AddonId[] }) {
         </section>
       )}
 
-      {/* ── Last step: book the private call (call buyers only) ────────── */}
+      {/* ── The private call (call buyers only). Information, not a step:
+            slot booking opens when the challenge begins, so there is no
+            booking link or button here, and it is not counted in the steps. */}
       {hasCall && (
         <section className="px-5 pb-4 pt-4 md:px-8">
           <StepCard
             tone="call"
-            step={`Step ${totalSteps} of ${totalSteps}`}
+            step="Private Call"
             icon={CalendarCheck}
-            title={`Book your private call with ${GUIDE_NAME.split(' ')[0]}.`}
-            body={
-              <>
-                You can book anytime: choose a date and time that suits you
-                from {GUIDE_NAME.split(' ')[0]} sir&rsquo;s calendar.{' '}
-                <strong className="text-white">
-                  Your 1-on-1 call is confirmed once you pick your slot.
-                </strong>{' '}
-                This booking link is private to you and is not shared in any
-                group: it is here, and we have also sent it to your email and
-                WhatsApp.
-              </>
-            }
-            href={CALL_BOOKING_URL}
-            cta="Book My Call Slot"
-            ctaIcon={CalendarCheck}
-            note="Opens the booking calendar in a new tab · Also sent to your email & WhatsApp"
-            missingNote={`Having trouble booking? Write to ${LEGAL.email} and we will schedule your call with you.`}
+            title={`Your private call with ${GUIDE_NAME.split(' ')[0]}.`}
+            body={CALL_STATUS_TEXT}
           />
         </section>
       )}
@@ -741,11 +728,12 @@ function StepCard({
   icon: typeof Clock;
   title: string;
   body: React.ReactNode;
-  href: string;
-  cta: string;
-  ctaIcon: typeof Clock;
-  note: string;
-  missingNote: string;
+  /* Omit `cta` for an information-only card: no button and no note. */
+  href?: string;
+  cta?: string;
+  ctaIcon?: typeof Clock;
+  note?: string;
+  missingNote?: string;
 }) {
   const bg = tone === 'whatsapp' ? STEP_BG.whatsapp : STEP_BG.call;
   const ink = tone === 'whatsapp' ? WA.deep : '#0A0A0A';
@@ -774,28 +762,32 @@ function StepCard({
 
         <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-relaxed text-white/90">{body}</p>
 
-        <a
-          href={href || undefined}
-          target={href ? '_blank' : undefined}
-          rel={href ? 'noopener noreferrer' : undefined}
-          aria-disabled={href ? undefined : true}
-          className={`group mt-7 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-display text-[15px] font-semibold ${
-            href ? '' : 'cursor-not-allowed opacity-70'
-          }`}
-          style={{ color: ink }}
-        >
-          <CtaIcon weight="fill" className="h-5 w-5" />
-          {cta}
-          <ArrowRight
-            weight="bold"
-            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </a>
+        {cta && (
+          <>
+            <a
+              href={href || undefined}
+              target={href ? '_blank' : undefined}
+              rel={href ? 'noopener noreferrer' : undefined}
+              aria-disabled={href ? undefined : true}
+              className={`group mt-7 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-display text-[15px] font-semibold ${
+                href ? '' : 'cursor-not-allowed opacity-70'
+              }`}
+              style={{ color: ink }}
+            >
+              {CtaIcon && <CtaIcon weight="fill" className="h-5 w-5" />}
+              {cta}
+              <ArrowRight
+                weight="bold"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </a>
 
-        {href ? (
-          <p className="mt-4 text-[11.5px] text-white/80">{note}</p>
-        ) : (
-          <p className="mt-4 text-[12px] font-semibold text-white/90">{missingNote}</p>
+            {href ? (
+              <p className="mt-4 text-[11.5px] text-white/80">{note}</p>
+            ) : (
+              <p className="mt-4 text-[12px] font-semibold text-white/90">{missingNote}</p>
+            )}
+          </>
         )}
       </div>
     </div>
